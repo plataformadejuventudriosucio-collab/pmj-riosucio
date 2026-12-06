@@ -4,7 +4,7 @@ Cuando esto quede configurado, **cada publicación de la Página "Plataforma de 
 
 ## Cómo funciona
 
-1. Un **robot de GitHub** revisa la Página de Facebook **una vez por semana (los lunes)**.
+1. Un **robot de GitHub** revisa la Página de Facebook **solo cuando se ejecuta a mano (Actions → Sincronizar Facebook → Run workflow)**.
 2. Guarda las publicaciones nuevas (texto y fotos) en `data/facebook.json` y en `img/fb-auto/`.
 3. **Netlify publica la página sola**. Ya no hay que subir el zip.
 

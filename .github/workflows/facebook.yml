@@ -1,9 +1,7 @@
 name: Sincronizar Facebook
 
 on:
-  schedule:
-    - cron: "17 11 * * 1"  # una vez por semana: lunes 6:17 a. m. hora de Colombia (11:17 UTC)
-  workflow_dispatch: {}      # botón "Run workflow" para correrlo a mano
+  workflow_dispatch: {}      # solo se ejecuta a mano: Actions > Sincronizar Facebook > Run workflow
 
 permissions:
   contents: write
