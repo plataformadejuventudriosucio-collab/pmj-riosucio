@@ -117,6 +117,11 @@ def main():
         time.sleep(0.5)
 
     posts = sorted(por_id.values(), key=lambda x: x.get("timestamp") or "", reverse=True)
+    # Solo cambia la fecha de actualización si de verdad cambiaron las publicaciones.
+    # Así el archivo no se modifica en cada revisión y Netlify no publica (ni gasta créditos) sin necesidad.
+    if posts == actual.get("posts") and actual.get("actualizado"):
+        print("Sin cambios en las publicaciones; no se modifica el archivo.")
+        return
     salida = {"fuente": "Facebook", "pagina": PAGE,
               "actualizado": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "posts": posts}
     with open(DATA, "w", encoding="utf-8") as f:
