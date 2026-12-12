@@ -388,7 +388,7 @@ footer.site .script{font-family:var(--brush);font-size:1.4rem;color:var(--green)
 .icobtn:hover{background:var(--sun);color:var(--sun-ink)}
 .cta-mini{display:inline-flex;padding:.55rem 1rem;border-radius:999px;background:var(--sun);color:var(--sun-ink);border:2px solid var(--ink);font-weight:800;text-decoration:none;font-size:.88rem;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
 .burger{display:none}
-@media (max-width:1080px){
+@media (max-width:1180px){
   .burger{display:grid}
   .cta-mini{display:none}
   .mainnav{position:fixed;inset:0 0 0 auto;width:min(86vw,360px);background:var(--surface);flex-direction:column;align-items:stretch;gap:.2rem;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem 2rem;overflow-y:auto;transform:translateX(105%);transition:transform .25s;z-index:40;border-left:2px solid var(--ink)}
@@ -1144,3 +1144,18 @@ details[open] .rm{display:none}
 .aform button{justify-self:start}
 @media (max-width:640px){.aform{grid-template-columns:1fr}}
 .crisis-note{border-left:4px solid var(--coral);padding:.6rem .9rem;background:rgba(255,90,78,.08);border-radius:.4rem;font-size:.95rem}
+
+/* Directorio en el menú y correos del pie */
+.fmails{display:grid;gap:.5rem;margin:.4rem 0 .8rem}
+.fmail{display:grid;gap:.1rem;padding:.6rem .8rem;border-radius:.8rem;border:1px solid var(--line);background:var(--surface);border-left:4px solid var(--green);text-decoration:none!important;min-width:0}
+.fmail small{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.fmail b{font-family:var(--mono);font-size:.82rem;color:var(--green);word-break:break-all;font-weight:600}
+.fmail:hover{border-color:var(--green)}
+.fmail.fjud{border-left-color:var(--coral)}
+.fmail.fjud b{color:var(--coral)}
+
+/* Menú con Directorio: más espacio en pantallas medianas */
+@media (min-width:1181px) and (max-width:1800px){.icobtn.fbi,.icobtn.igi{display:none}}
+@media (min-width:1181px) and (max-width:1380px){.cta-mini{display:none}.mainnav > .it > a{padding-left:.34rem!important;padding-right:.34rem!important}}
+.foot .fmail{display:grid;padding:.6rem .8rem}
+.foot .fmail small{display:block}
