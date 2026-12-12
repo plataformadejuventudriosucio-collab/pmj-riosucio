@@ -1132,3 +1132,15 @@ details[open] .rm{display:none}
 .igpost.txt span{position:static;margin:.4rem;background:rgba(0,0,0,.25)}
 .indgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){.indgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Formulario de aliados */
+.aform-card{max-width:860px}
+.aform{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem;margin-top:1rem}
+.aform label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem}
+.aform input,.aform select,.aform textarea{width:100%;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:400}
+.aform input:focus,.aform select:focus,.aform textarea:focus{outline:2px solid var(--green);outline-offset:1px}
+.aform .full{grid-column:1/-1}
+.aform-note{font-size:.85rem;color:var(--muted);margin:0}
+.aform button{justify-self:start}
+@media (max-width:640px){.aform{grid-template-columns:1fr}}
+.crisis-note{border-left:4px solid var(--coral);padding:.6rem .9rem;background:rgba(255,90,78,.08);border-radius:.4rem;font-size:.95rem}

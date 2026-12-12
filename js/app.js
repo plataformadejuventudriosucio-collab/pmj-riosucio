@@ -160,3 +160,14 @@ window.PMJ_INDEX=[{"k": "Página", "t": "Archivo de publicaciones", "d": "Las 10
   q.addEventListener('input',apply);
   if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t){t.classList.add('show');var d=t.querySelector('details');if(d)d.open=true;setTimeout(function(){t.scrollIntoView()},50)}}
 })();
+
+// Eventos para Google Analytics / Google Ads
+(function(){function ev(n,p){if(typeof gtag==='function')gtag('event',n,p||{});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+ var h=a.getAttribute('href')||'';
+ if(h.indexOf('mailto:')===0)ev('clic_correo',{destino:h.slice(7)});
+ else if(a.matches('[data-copy]')&&a.dataset.copy!=='url')ev('copiar_cuenta_donacion');
+ else if(a.id==='copyBtn')ev('copiar_correo');
+});
+var f=document.querySelector('form.aform');if(f)f.addEventListener('submit',function(){ev('envio_formulario_aliados',{interes:(f.interes||{}).value});});
+})();
