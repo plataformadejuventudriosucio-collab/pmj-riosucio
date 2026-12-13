@@ -171,3 +171,22 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 });
 var f=document.querySelector('form.aform');if(f)f.addEventListener('submit',function(){ev('envio_formulario_aliados',{interes:(f.interes||{}).value});});
 })();
+
+/* Eventos de Google Analytics: clics en correo, redes, Súmate, Dona y envío del formulario */
+(function(){
+  function ev(name, params){ try{ if(typeof gtag==='function'){ params=params||{}; params.transport_type='beacon'; gtag('event', name, params); } }catch(e){} }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href]') : null; if(!a) return;
+    var h = a.getAttribute('href')||'', txt=(a.textContent||'').trim().slice(0,60);
+    if(/^mailto:/i.test(h)) ev('contacto_correo', {correo: h.replace(/^mailto:/i,'').split('?')[0], pagina: location.pathname});
+    else if(/^tel:/i.test(h)) ev('contacto_telefono', {pagina: location.pathname});
+    else if(/wa\.me|whatsapp\.com/i.test(h)) ev('contacto_whatsapp', {pagina: location.pathname});
+    else if(/facebook\.com|instagram\.com|tiktok\.com|youtube\.com/i.test(h)) ev('clic_red_social', {red: (h.match(/(facebook|instagram|tiktok|youtube)/i)||[''])[0].toLowerCase(), pagina: location.pathname});
+    else if(/(^|\/)dona\.html/i.test(h)) ev('clic_dona', {texto: txt, pagina: location.pathname});
+    else if(/(^|\/)participa\.html/i.test(h)) ev('clic_sumate', {texto: txt, pagina: location.pathname});
+  }, true);
+  document.addEventListener('submit', function(e){
+    var f = e.target; if(f && f.matches && f.matches('form.aform')) ev('envio_formulario_aliados', {pagina: location.pathname});
+  }, true);
+  if(/\/gracias(\.html)?$/i.test(location.pathname)) ev('generate_lead', {formulario: 'aliados'});
+})();
