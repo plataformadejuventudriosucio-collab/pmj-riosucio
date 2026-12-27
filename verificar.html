@@ -88,7 +88,7 @@ function pinta(clase,icono,titulo,texto,datos){res.className='card res '+clase;r
  if(datos){var d=el('dl');datos.forEach(function(p){var g=el('div');g.append(el('dt',p[0]),el('dd',p[1]));d.append(g)});res.append(d)}res.hidden=false}
 function ver(c){c=c.toUpperCase().replace(/[^0-9A-Z]/g,'');if(c.length!==12)return pinta('mal','!','El código está incompleto','Debe tener 12 letras y números. Revísalo y vuelve a intentarlo.');
  pinta('duda','…','Comprobando el certificado','');
- fetch(U+'?accion=verificar&c='+c).then(function(r){return r.json()}).then(function(r){
+ fetch(U+'?accion=verificar&codigo='+c).then(function(r){return r.json()}).then(function(r){
   if(r.estado==='valido'){var f=new Date(r.fecha+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
    pinta('','✓','Certificado válido','Compara estos datos con los del papel. Si no coinciden, el certificado fue alterado o ya está desactualizado.',[['Nombre',r.nombre],['Rol en la Plataforma',r.rol],['Consecutivo',r.consecutivo],['Última expedición',f]])}
   else if(r.estado==='retirado')pinta('duda','!','Este certificado ya no está vigente','El certificado No. '+r.consecutivo+' sí fue expedido, pero la persona no figura hoy como miembro aprobado.');
