@@ -1202,3 +1202,11 @@ details[open] .rm{display:none}
 }
 .r4.split::after,.r6.split::after{left:calc(50% - 158px);right:calc(50% - 158px)}
 @media (max-width:820px){.r4.split::after,.r6.split::after{display:none}}
+
+/* Videos */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:clamp(1.25rem,3vw,2rem);max-width:46rem}
+.vid{display:grid;gap:.9rem;align-content:start;min-width:0}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:1.25rem;background:#043524}
+.vid h3{font-size:1.25rem;line-height:1.2}
+.vid p{margin:.35rem 0;color:var(--muted)}
+.vid small{color:var(--muted)}
